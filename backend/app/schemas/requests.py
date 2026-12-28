@@ -10,6 +10,15 @@ class InputModel(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+class PickupInput(InputModel):
+    landmark: str = Field(min_length=3, max_length=90, pattern=r"^[\p{L}\p{M}\p{N} .,()/’-]+$")
+    previous_id: str | None = Field(max_length=36)
+
+
+class AcknowledgeInput(InputModel):
+    pickup_id: str = Field(min_length=1, max_length=36)
+
+
 class RoleInput(InputModel):
     role: Literal["PASSENGER", "DRIVER"]
 

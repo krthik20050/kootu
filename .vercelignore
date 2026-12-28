@@ -9,3 +9,5 @@ database/**
 **/node_modules/**
 **/.next/**
 **/*.tsbuildinfo
+**/.next-connected/**
+**/.next-guest*/**

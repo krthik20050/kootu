@@ -24,6 +24,7 @@ function AccountSession() {
   const params = useSearchParams();
   const router = useRouter();
   const preferred = params.get("role");
+  const pool = preferred === "PASSENGER" && params.get("return") === "pool";
   const [ready, setReady] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -43,13 +44,13 @@ function AccountSession() {
         if (!active) return;
         if (me.role !== "UNASSIGNED") {
           if ((preferred === "PASSENGER" || preferred === "DRIVER") && preferred !== me.role) setExistingRole(me.role);
-          else router.replace(roleHome(me.role));
+          else router.replace(pool && me.role === "PASSENGER" ? "/" : roleHome(me.role));
         }
         else setReady(userId || null);
       } catch (caught) { if (active) setError(caught instanceof Error ? caught.message : "Unable to load your account."); }
     })();
     return () => { active = false; };
-  }, [isLoaded, isSignedIn, userId, getToken, router, attempt, preferred]);
+  }, [isLoaded, isSignedIn, userId, getToken, router, attempt, preferred, pool]);
 
   async function choose(role: "PASSENGER" | "DRIVER") {
     if (saving.current) return;
@@ -59,11 +60,11 @@ function AccountSession() {
       const token = await getToken();
       if (!token) throw new Error("Sign in again to continue.");
       const me = await apiRequest<{ role: AccountRole }>("/me/role", token, { method: "POST", body: { role } });
-      if (mounted.current) router.replace(roleHome(me.role));
+      if (mounted.current) router.replace(pool && me.role === "PASSENGER" ? "/" : roleHome(me.role));
     } catch (caught) { if (mounted.current) { setError(caught instanceof Error ? caught.message : "Unable to save your account type."); setBusy(false); } }
     finally { saving.current = false; }
   }
-  const target = preferred === "PASSENGER" || preferred === "DRIVER" ? `/onboarding?role=${preferred}` : "/onboarding";
+  const target = pool ? "/onboarding?role=PASSENGER&return=pool" : preferred === "PASSENGER" || preferred === "DRIVER" ? `/onboarding?role=${preferred}` : "/onboarding";
   if (existingRole && (preferred === "PASSENGER" || preferred === "DRIVER") && existingRole !== preferred) return <PortalMismatch actual={existingRole} requested={preferred} />;
   return <><header className="site-header"><Link href="/" className="wordmark">kootu<span className="brand-dot" /></Link><AuthControls /></header><main className="workspace account-setup">
     <p className="eyebrow">YOUR KOOTU ACCOUNT</p><h1>How will you travel?</h1>

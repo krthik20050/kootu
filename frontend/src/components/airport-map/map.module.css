@@ -1,0 +1,68 @@
+.map {
+  width:100%; height:100%; min-height:185px; position:relative; isolation:isolate;
+  overflow:hidden; color:#131713; background-color:#e7ecdd;
+  background-image:linear-gradient(#d4dcce 1px,transparent 1px),linear-gradient(90deg,#d4dcce 1px,transparent 1px);
+  background-size:42px 42px; font:500 13px/1.35 Arial,sans-serif;
+}
+.surface { position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none; }
+.surface:active {cursor:grabbing}
+.surface:focus-visible {outline:3px solid #23342c;outline-offset:-4px}
+.tiles,.line {position:absolute;inset:0;pointer-events:none}
+.tiles {filter:saturate(.62) contrast(.94)}
+.tiles img {position:absolute;max-width:none;width:256px;height:256px}
+.line {filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 0 1px #fff)}
+.pickup,.stop {position:absolute;display:grid;place-items:center;pointer-events:none}
+.pickup:after,.stop:after {
+  content:"";position:absolute;display:block;width:18px;height:18px;border:4px solid #131713;
+  background:#c2f542;border-radius:50%;box-shadow:0 0 0 2px white,0 2px 8px #0005;
+}
+.stop:after {border-radius:4px;background:#fff}
+.map b {
+  position:absolute;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
+  background:#131713;color:white;white-space:nowrap;border-radius:8px;padding:9px 12px;
+  box-shadow:0 2px 10px #0002;letter-spacing:-.015em
+}
+.map .pickup b {background:#c2f542;color:#131713}
+.tools {position:absolute;right:18px;top:18px;display:grid;width:42px;border-radius:12px;background:white;box-shadow:0 1px 10px #0002}
+.map .tools button {display:grid;place-items:center;border:0;background:none;color:#131713;height:42px;padding:0;border-radius:12px}
+.map .tools button:disabled {cursor:default;opacity:.35}
+.map .tools button+button {border-top:1px solid #e4e6e2}
+.tools svg {width:19px;height:19px}
+.map .tools button:hover {background:#eef0e9}
+.bottom {position:absolute;bottom:28px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:4px}
+.bottom span,.bottom a,.map .retry {
+  border-radius:32px;font-size:13px;font-weight:600;color:#131713;background:white;
+  padding:11px 14px;box-shadow:0 2px 8px #0002;
+}
+.bottom a {pointer-events:auto;display:flex;align-items:center;gap:5px;background:#131713;color:white;text-decoration:none}
+.bottom a:hover {color:#c2f542}
+.credit {position:absolute;bottom:0;right:0;background:#fffe;color:#173324;padding:2px 6px;font-size:11px}
+.credit a {color:inherit}
+.credit a:hover {text-decoration:underline}
+.map .retry {position:absolute;top:12px;left:12px;padding:7px 10px;font-size:12px}
+@media(max-width:700px) {
+  .tools {right:10px;top:12px;width:36px}
+  .map .tools button {height:36px}
+  .bottom {left:10px;right:10px;bottom:24px}
+  .bottom span,.bottom a {font-size:12px;padding:8px 10px}
+  .map .retry {top:4px;left:6px;font-size:11px;padding:5px 9px}
+  .map b {font-size:12px;padding:6px 10px;bottom:16px}
+  .credit {font-size:10px}
+}
+.flight {color:#131713;font:14px/1.45 Arial,sans-serif;text-align:left;margin:18px 0}
+.flight p {margin:6px 0;font-size:13px;line-height:1.45;color:#394038}
+.flight .fields {display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+.flight .fields label {flex:1 1 145px;min-width:0;font-size:12px;font-weight:600;color:#394038}
+.flight .fields input {
+  width:100%;display:block;min-width:0;margin-top:4px;padding:9px;border:1px solid #cfd6ce;
+  border-radius:8px;color:#131713;background:white;font:400 16px Arial,sans-serif;height:42px
+}
+.flight .actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 5px}
+.flight button {border:0;background:#131713;color:white;font-weight:600;font-size:13px;border-radius:8px;padding:10px 12px}
+.flight a {font-weight:600;font-size:13px;color:#263c23;text-decoration:underline;text-underline-offset:3px}
+.flight .result {background:#f1f5ed;padding:12px;margin:12px 0;border-radius:10px}
+.flight .result button {background:#c2f542;color:#131713;margin-top:5px}
+.flight .error {color:#933916}
+.flight a.board {display:flex;align-items:center;justify-content:center;color:#131713;background:#c2f542;font-size:16px;border-radius:10px;padding:16px 12px;text-decoration:none}
+.flight a.board:hover {background:#b2e438}
+

@@ -19,7 +19,7 @@ def provider_budget(request: Request, identity: Identity = Depends(verify_token)
         else ("audio", 30)
         if path == "/audio/transcribe"
         else ("flight", 30)
-        if path == "/flights/arrival"
+        if path in {"/flights/arrival", "/airport/flight"}
         else ("match", 30)
         if path.endswith("/match")
         else ("location", 100)

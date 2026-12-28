@@ -455,6 +455,29 @@ export function DriverDesk({ api, view = "overview" }: { api: Api; view?: Driver
                         </button>
                       </div>
                     )}
+                  {group?.status === "ASSIGNED" && (
+                    <form key={group.pickup?.id ?? group.id} className="grid gap-2 rounded-xl bg-muted p-4"
+                      onSubmit={event => {
+                        event.preventDefault();
+                        const landmark = new FormData(event.currentTarget).get("landmark");
+                        void run(async () => {
+                          await api(`/ride-groups/${group.id}/pickup`, {
+                            method: "PUT", body: { landmark, previous_id: group.pickup?.id ?? null },
+                          });
+                        });
+                      }}>
+                      <label>Pickup landmark
+                        <input className="block w-full bg-white p-3 rounded-lg" name="landmark" required
+                          minLength={3} maxLength={90} defaultValue={group.pickup?.landmark}
+                          placeholder="Terminal, exit and marked taxi bay" />
+                      </label>
+                      <small>Use an authorised pickup area. All parties can see this. Leave out phone numbers.</small>
+                      {group.pickup && <p role="status">{group.pickup.confirmed_parties} of {group.pickup.total_parties} parties have seen this point. Editing it resets confirmations.</p>}
+                      <button className="rounded-lg bg-primary text-white p-3" disabled={busy}>
+                        {group.pickup ? "Update pickup point" : "Share pickup point"}
+                      </button>
+                    </form>
+                  )}
                   {group && ["ASSIGNED", "IN_PROGRESS"].includes(group.status) && <DriverLocationShare api={api} groupId={group.id} />}
                   {stops[offer.group_id] && (
                     <ol className="manifest">

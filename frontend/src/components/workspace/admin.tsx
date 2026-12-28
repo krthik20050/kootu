@@ -6,6 +6,7 @@ import type {
   AdminVehicleResponse,
   ProfileResponse,
 } from "@/lib/api/generated";
+import { PoolReports } from "./pool-reports";
 import { message, readable, type Api } from "./shared";
 
 export function AdminDesk({ api }: { api: Api }) {
@@ -79,6 +80,7 @@ export function AdminDesk({ api }: { api: Api }) {
           approving.
         </p>
       </div>
+      {permitted && <PoolReports api={api} />}
       {permitted && (
         <div className="workspace-grid">
           <section>

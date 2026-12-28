@@ -105,6 +105,21 @@ def maintain_rides(engine, settings: Settings) -> None:
         if not acquired:
             return
         try:
+            # Clean up before external flight calls. Pool deadlines are enforced even
+            # if maintenance is delayed. Keep this transaction separate from fleet work.
+            with engine.begin() as cleanup:
+                cleanup.execute(
+                    text(
+                        "DELETE FROM taxi_pool "
+                        "WHERE expires <= EXTRACT(EPOCH FROM CURRENT_TIMESTAMP)"
+                    )
+                )
+                cleanup.execute(
+                    text(
+                        "DELETE FROM taxi_pool_attempt "
+                        "WHERE expires <= EXTRACT(EPOCH FROM CURRENT_TIMESTAMP)"
+                    )
+                )
             with Session(engine) as session:
                 ids = list(
                     session.scalars(

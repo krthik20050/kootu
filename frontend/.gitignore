@@ -1,3 +1,5 @@
 .vercel
 .env*
 !.env.example
+/.next-connected/
+/.next-guest*/

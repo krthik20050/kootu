@@ -1,6 +1,6 @@
 # COK passenger matching pilot
 
-This branch is a deployment preparation checkpoint. The local passenger app and its December migrations are pending transfer. Do not deploy this checkpoint as the pilot.
+This branch contains the passenger app and its December migrations. Public release is pending the checks below.
 
 ## Routes and evidence
 

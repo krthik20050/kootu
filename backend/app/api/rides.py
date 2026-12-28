@@ -1,12 +1,21 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.auth import current_profile, driver_account, passenger
 from app.core.database import get_session
 from app.core.rate_limit import provider_budget
-from app.models.domain import Driver, Profile, RideGroup, RideMember, RideRequest, Vehicle, now
-from app.schemas.requests import DriverLocationInput, TripStatusInput
+from app.models.domain import (
+    Driver,
+    Profile,
+    RideGroup,
+    RideMember,
+    RideRequest,
+    TripEvent,
+    Vehicle,
+    now,
+)
+from app.schemas.requests import AcknowledgeInput, DriverLocationInput, PickupInput, TripStatusInput
 from app.schemas.responses import GroupResponse, ManifestResponse, MatchResponse, RequestResponse
 from app.services.geoapify import routing_for
 from app.services.locations import clear_location
@@ -20,9 +29,63 @@ from app.services.rides import (
     record,
     snapshot,
 )
-from app.services.views import group_members, group_view, request_view
+from app.services.views import group_members, group_view, pickup_view, request_view
 
 router = APIRouter(tags=["rides"])
+
+
+@router.put("/ride-groups/{group_id}/pickup", response_model=GroupResponse)
+def set_pickup(
+    group_id: str,
+    body: PickupInput,
+    profile: Profile = Depends(driver_account),
+    session: Session = Depends(get_session, scope="function"),
+) -> dict:
+    group = locked_group(session, group_id)
+    if not can_view_group(session, group, profile):
+        raise HTTPException(404, "Assigned trip not found")
+    if group.status != "ASSIGNED":
+        raise HTTPException(409, "Pickup changes are only available before departure")
+    point = pickup_view(group, session, profile, group_members(session, group_id))
+    if point and point["landmark"] == body.landmark:
+        return group_view(group, session, profile)
+    if body.previous_id != (point["id"] if point else None):
+        raise HTTPException(409, "Pickup changed. Refresh before editing it again.")
+    changes = session.scalar(
+        select(func.count())
+        .select_from(TripEvent)
+        .where(TripEvent.group_id == group_id, TripEvent.kind == "PICKUP_SET")
+    )
+    if changes >= 10:
+        raise HTTPException(409, "Pickup change limit reached. Contact the operator.")
+    session.add(TripEvent(group_id=group_id, kind="PICKUP_SET", payload=body.model_dump()))
+    session.flush()
+    return group_view(group, session, profile)
+
+
+@router.put("/ride-groups/{group_id}/pickup/acknowledgement", response_model=GroupResponse)
+def acknowledge_pickup(
+    group_id: str,
+    body: AcknowledgeInput,
+    profile: Profile = Depends(passenger),
+    session: Session = Depends(get_session, scope="function"),
+) -> dict:
+    group = locked_group(session, group_id)
+    if not can_view_group(session, group, profile):
+        raise HTTPException(404, "Assigned trip not found")
+    point = pickup_view(group, session, profile, group_members(session, group_id))
+    if not point or point["id"] != body.pickup_id:
+        raise HTTPException(409, "Pickup is no longer current. Refresh and check the new point.")
+    if not point["acknowledged"]:
+        session.add(
+            TripEvent(
+                group_id=group_id,
+                kind="PICKUP_ACK",
+                payload={"profile_id": profile.id, "pickup_id": point["id"]},
+            )
+        )
+        session.flush()
+    return group_view(group, session, profile)
 
 
 @router.get("/ride-groups/{group_id}/manifest", response_model=list[ManifestResponse])

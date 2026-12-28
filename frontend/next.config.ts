@@ -18,6 +18,9 @@ if (authEnabled === "true" && (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
 const upstream = apiUrl.replace(/\/$/, "");
 const config: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
+  distDir: process.env.NEXT_PUBLIC_LOCAL_PILOT === "true" ? ".next-connected" :
+    process.env.KOOTU_GUEST_BUILD === "true" ? ".next-guest-practice" : ".next",
   async rewrites() {
     return [{ source: "/api/backend/:path*", destination: `${upstream}/:path*` }];
   },

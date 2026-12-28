@@ -311,3 +311,22 @@ Browser inspection found white-on-white link buttons in dark mode: the global an
 - Pass 1: 142 backend and 42 existing frontend tests passed, lint/typecheck/build/contracts passed. Pass 2: 143 backend and 46 frontend tests passed after new integration cases; final build/browser and clean remote CI follow. Browser found and fixed dark-mode sign-in contrast. Physical microphone/GPS and real-provider full booking remain unverified.
 
 - Mobile browser verification: 390px viewport has no horizontal overflow; drawer opens, focuses and navigates to profile. Fixed header sign-in return destinations for explicitly allowlisted driver subpages; added redirect-security regression cases. Production npm audit: zero vulnerabilities.
+
+## 2026-12-27 18:06 IST
+
+Added independent two-party COK taxi coordination in app/api/pools.py, migration, readiness, API contracts and isolated pool_demo.py. Supports consent, expiring requests and limited signals without a driver account. Ruff passed and 18 pool/matching tests passed locally. PostgreSQL migration and live identity remain unverified. Existing pickup changes remain in the working tree. Git index is read-only in this workspace.
+
+## 2026-12-27 18:18 IST
+
+Rebuilt homepage and passenger return flow for immediate COK taxi sharing. Added scripts/demo.py, frontend/tests/pool.test.tsx and README startup and release instructions. Driver dispatch remains separate. Next dev generated frontend/AGENTS.md and dev type paths. Production build in demo mode, typecheck, lint and contract check passed. Existing 57 Vitest tests passed with two workers and a 15-second timeout after an overloaded run had two failures. New UI test passed separately. Backend offline run passed 84 with 72 skipped after the local PostgreSQL test connection timed out. Chrome 375px and 1440px sessions verified matching, agreement, shared code, updates, refresh and leave against temporary SQLite. No hosted verification, migration or deployment. Git index lock creation denied.
+2026-12-27 18:35 IST · Added Start-Kootu.cmd and readiness check in scripts/demo.py for connection failures after session shutdown. Ruff and HTTP 200 passed. In-app browser timed out across sessions. Windows double-click unverified.
+
+## 2026-12-28 20:55 IST - Airport sharing pilot
+
+Rebuilt passenger booking, flight, map, fare and group screens for a single shared drop. Added consent revisions, four-person capacity, reports, blocks, cleanup, operator review and route locking in the pool API and December migration. Added authenticated airport lookups, generated contracts, isolated launchers, deployment checks and launch research. The guest build moved to 3323/8125 to avoid an outdated demo on 3321. The connected pilot on 3322/8124 handles the local Clerk redirect loop.
+
+Frontend lint, type check, 66 tests and both Next builds passed. Ruff and contract checks passed. Offline pytest passed 101 with 74 skips. An isolated PostgreSQL pool burst formed 50 groups from 200 compatible synthetic travellers. Browser checks covered live routing, EK532 departure-date lookup, terminal selection, two-tab consent, matching codes, shared status after reload and ending the group. Clerk displayed Google and email. No completed OAuth, SMS, full PostGIS deployment or field test. Release check rejected local settings as expected. No public release.
+
+## 2026-12-29 03:17 IST - Single-tab practice and long-distance pilot
+
+Added a guest-only practice queue with an isolated SQLite database, random compatible party and automatic partner consent. The real two-tab demonstration is available at /?shared=1. Changed the guest launcher to 3324 and API to 8126 to avoid the prior build. Extended the map, route validation and generated contracts to Thiruvananthapuram Central. Added pilot and read-only database guidance. Backend tests passed 102 with 74 skipped, including a passing practice isolation test. Ruff and contract checks passed. Production credentials and hosted verification remain outstanding.

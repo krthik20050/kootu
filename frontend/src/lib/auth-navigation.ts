@@ -1,7 +1,7 @@
 // Only internal workspaces may be OAuth return destinations.
 const workspaces = new Set([
   "/onboarding", "/onboarding?role=PASSENGER", "/onboarding?role=DRIVER",
-  "/passenger", "/dashboard", "/driver", "/admin", "/request",
+  "/onboarding?role=PASSENGER&return=pool", "/passenger", "/dashboard", "/driver", "/admin", "/request",
   "/driver/profile", "/driver/ride-requests", "/driver/my-trips",
   "/driver/ride-history", "/driver/earnings", "/driver/help",
 ]);

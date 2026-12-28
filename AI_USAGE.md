@@ -224,3 +224,20 @@ Codex browser inspection caught unreadable dark-mode link buttons and fixed the 
 - Human review: integration requested; changes not yet human-reviewed. No fabricated live-device/provider test claims. Unsupported earnings and online support submission are disclosed rather than simulated.
 
 - Browser testing found driver subpage header sign-in returned to passenger chat. Codex extended the exact internal-route allowlist and tested unknown/traversal paths remain rejected.
+
+## 2026-12-27 · Post-event taxi coordination
+
+Codex designed and implemented the queue, schema, readiness check, disposable local harness and tests. Reviewed the existing dispatch and pickup changes for compatibility. Local pool and matching tests passed. Human review, migration and deployment pending.
+
+## 2026-12-27 · Passenger pilot UI
+
+Codex replaced the homepage with a terminal and destination form, original route schematic and paired status controls. Added a passenger return path, local launcher and UI test. Corrected an unavailable icon, draft restoration, and map label overlap after build and browser review. Verified two independent Chrome sessions with the isolated API. No human sign-off or public deployment.
+2026-12-27 · Codex added a Windows launcher and tested startup through HTTP 200 in the command session. Desktop launch and human review pending.
+
+## 2026-12-28 - Post-event product work
+
+Codex integrated three parallel AI workstreams covering matching and load tests, airport mapping and flight data, and business and legal research. Codex built the passenger interface, launchers, account integration, release checks and documentation. It corrected a local Clerk rewrite loop and separated the guest build from a running development server. Checks included browser sessions, live routing and flight lookup, PostgreSQL contention, offline backend tests and frontend builds and tests. See the changelog for limits. Human review, professional legal advice and operator approval are pending. No human contractors were hired.
+
+## 2026-12-29 - Practice and deployment preparation
+
+Codex implemented and tested simulated partner isolation, updated the station catalogue, route bounds and map zoom, and prepared deployment configuration and SQL checks. Codex used the GitHub integration because local Git could not write the index. No production sign-in or professional review is claimed. Human review is pending.

@@ -21,7 +21,8 @@ DECLARE table_name text;
 BEGIN
   FOREACH table_name IN ARRAY ARRAY[
     'profiles','passenger_requests','drivers','vehicles','ride_groups',
-    'ride_members','driver_offers','trip_events','provider_usage'
+    'ride_members','driver_offers','trip_events','provider_usage',
+    'taxi_pool','taxi_pool_attempt','taxi_pool_report','taxi_pool_block'
   ] LOOP
     EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO kootu_api', table_name);
     EXECUTE format('CREATE POLICY server_access ON public.%I TO kootu_api USING (true) WITH CHECK (true)', table_name);
@@ -32,3 +33,8 @@ END $$;
 Run this role-policy provisioning once per database, with a unique role and administrator review. These policies give the trusted backend role access; HTTP ownership checks enforce individual user boundaries. Anonymous/authenticated browser roles have no policies. Do not grant them this role or BYPASSRLS. `kootu_migrations` stays owned by the migration role, outside API privileges. Set the API's `DATABASE_URL` to the provisioned server role after migrations. Supply the migration-owner URL only to migration operations. The dedicated-role SQL was applied to the approved kootu Supabase project on 11 October 2026; backend-role login and all nine policies were verified remotely.
 
 Use PostgreSQL direct or session-mode pooling: maintenance uses session advisory locks, incompatible with transaction-only pooling. Tests use a disposable PostGIS database and destructive setup only when its name contains `test`. CI supplies one. Database backups, retention and operational access are deployment responsibilities; no cloud project is created by this code.
+
+
+## Immediate taxi sharing
+
+Apply both pool migrations before deploying this release. On a database where server policies already exist, run the role provisioning block above with **only the four taxi_pool tables** in its array. The historical nine-table deployment did not provision them. Review [pool lifecycle and cleanup](POOL_ARCHITECTURE.md) before enabling traffic.

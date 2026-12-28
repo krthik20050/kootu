@@ -78,7 +78,16 @@ class DriverLocationResponse(BaseModel):
     stale: bool
 
 
+class PickupResponse(BaseModel):
+    id: str
+    landmark: str
+    acknowledged: bool
+    confirmed_parties: int
+    total_parties: int
+
+
 class GroupResponse(BaseModel):
+    pickup: PickupResponse | None = None
     id: str
     airport: str
     departure_at: datetime

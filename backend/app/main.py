@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from jwt import PyJWKClient
 from starlette.middleware.cors import CORSMiddleware
 
-from app.api import admin, drivers, integrations, passengers, rides
+from app.api import admin, airport, drivers, integrations, passengers, pools, rides
 from app.api.health import router as health_router
 from app.core.config import Settings
 from app.core.database import build_engine
@@ -97,6 +97,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.add_exception_handler(httpx.RequestError, provider_error_handler)
     application.include_router(health_router)
     for router in (
+        airport.router,
+        pools.router,
+        pools.admin_router,
         passengers.router,
         rides.router,
         drivers.router,

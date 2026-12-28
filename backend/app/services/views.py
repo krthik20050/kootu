@@ -84,6 +84,32 @@ def destination_area(members: list[RideRequest]) -> dict | None:
     }
 
 
+def pickup_view(item: RideGroup, session: Session, viewer: Profile, members: list) -> dict | None:
+    if item.status != "ASSIGNED":
+        return None
+    point = session.scalar(
+        select(TripEvent)
+        .where(TripEvent.group_id == item.id, TripEvent.kind == "PICKUP_SET")
+        .order_by(TripEvent.created_at.desc(), TripEvent.id.desc())
+        .limit(1)
+    )
+    if point is None:
+        return None
+    receipts = session.scalars(
+        select(TripEvent).where(TripEvent.group_id == item.id, TripEvent.kind == "PICKUP_ACK")
+    )
+    confirmed = {
+        event.payload["profile_id"] for event in receipts if event.payload["pickup_id"] == point.id
+    } & {member.profile_id for member in members}
+    return {
+        "id": point.id,
+        "landmark": point.payload["landmark"],
+        "acknowledged": viewer.id in confirmed,
+        "confirmed_parties": len(confirmed),
+        "total_parties": len(members),
+    }
+
+
 def group_view(item: RideGroup, session: Session, viewer: Profile) -> dict:
     members = group_members(session, item.id)
     vehicle = session.get(Vehicle, item.vehicle_id) if item.vehicle_id else None
@@ -101,6 +127,7 @@ def group_view(item: RideGroup, session: Session, viewer: Profile) -> dict:
         "airport": item.airport,
         "departure_at": item.departure_at,
         "status": item.status,
+        "pickup": pickup_view(item, session, viewer, members),
         "passengers": sum(row.passengers for row in members),
         "luggage": sum(row.luggage for row in members),
         "destination_cluster": f"{len(members)} nearby drop-offs" if members else None,

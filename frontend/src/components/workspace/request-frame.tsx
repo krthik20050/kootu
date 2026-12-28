@@ -15,6 +15,7 @@ function RequestNavigation({ onNavigate, area }: { onNavigate?: () => void; area
     <Link href="/" className={styles.brand} aria-label="kootu home">kootu<span>.</span></Link>
     <nav aria-label="Passenger navigation"><p>YOUR WORKSPACE</p>
       <Link href="/dashboard" aria-current={area === "dashboard" ? "page" : undefined} onClick={onNavigate}><LayoutDashboard />Overview</Link>
+      <Link href="/" onClick={onNavigate}><Route />Share a taxi now</Link>
       <Link href="/request" aria-current={area === "request" ? "page" : undefined} onClick={onNavigate}><Plane />Plan a ride</Link>
       <Link href="/passenger" onClick={onNavigate}><Ticket />Ticket booking</Link>
       <a href={area === "dashboard" ? "#rides-title" : "/dashboard#rides-title"} onClick={onNavigate}><Route />Journey history</a>

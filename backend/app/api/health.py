@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select, text
 
+from app.api.pools import Entry, PoolAttempt, PoolBlock, PoolReport
 from app.models.domain import RideGroup, RideRequest
 
 router = APIRouter(tags=["health"])
@@ -68,6 +69,8 @@ def ready(request: Request) -> JSONResponse:
                 # Table names alone do not detect a backend deployed before its migration.
                 connection.execute(select(RideRequest).limit(0))
                 connection.execute(select(RideGroup).limit(0))
+                for model in (Entry, PoolAttempt, PoolReport, PoolBlock):
+                    connection.execute(select(model).limit(0))
                 checks["database"] = checks["database"] and bool(
                     connection.scalar(
                         text(

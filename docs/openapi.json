@@ -1,6 +1,22 @@
 {
   "components": {
     "schemas": {
+      "AcknowledgeInput": {
+        "additionalProperties": false,
+        "properties": {
+          "pickup_id": {
+            "maxLength": 36,
+            "minLength": 1,
+            "title": "Pickup Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pickup_id"
+        ],
+        "title": "AcknowledgeInput",
+        "type": "object"
+      },
       "AdminDriverResponse": {
         "properties": {
           "available": {
@@ -191,6 +207,64 @@
           "longitude"
         ],
         "title": "Coordinates",
+        "type": "object"
+      },
+      "Decision": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "accept",
+              "leave",
+              "walking",
+              "here",
+              "delayed",
+              "report"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "proposal_id": {
+            "anyOf": [
+              {
+                "maxLength": 36,
+                "minLength": 36,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Id"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "unsafe",
+                  "spam",
+                  "no_show"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "ticket": {
+            "maxLength": 36,
+            "minLength": 36,
+            "title": "Ticket",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket",
+          "action"
+        ],
+        "title": "Decision",
         "type": "object"
       },
       "DriverInput": {
@@ -601,6 +675,127 @@
         "title": "FlightArrivalResponse",
         "type": "object"
       },
+      "FlightPreview": {
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "estimated": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated"
+          },
+          "number": {
+            "title": "Number",
+            "type": "string"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "scheduled": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled"
+          },
+          "status": {
+            "enum": [
+              "scheduled",
+              "active",
+              "landed",
+              "cancelled",
+              "incident",
+              "diverted",
+              "unknown"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "terminal": {
+            "anyOf": [
+              {
+                "enum": [
+                  "COK T1",
+                  "COK T3"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terminal"
+          }
+        },
+        "required": [
+          "number",
+          "status",
+          "origin",
+          "terminal",
+          "scheduled",
+          "estimated",
+          "actual",
+          "checked_at"
+        ],
+        "title": "FlightPreview",
+        "type": "object"
+      },
+      "FlightQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "flight_date": {
+            "format": "date",
+            "title": "Flight Date",
+            "type": "string"
+          },
+          "number": {
+            "pattern": "^[A-Z0-9]{2,3}[0-9]{1,4}$",
+            "title": "Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "number",
+          "flight_date"
+        ],
+        "title": "FlightQuery",
+        "type": "object"
+      },
       "GroupResponse": {
         "properties": {
           "airport": {
@@ -661,6 +856,16 @@
           "passengers": {
             "title": "Passengers",
             "type": "integer"
+          },
+          "pickup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PickupResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "enum": [
@@ -1041,6 +1246,325 @@
         "title": "OfferResponse",
         "type": "object"
       },
+      "PickupInput": {
+        "additionalProperties": false,
+        "properties": {
+          "landmark": {
+            "maxLength": 90,
+            "minLength": 3,
+            "pattern": "^[\\p{L}\\p{M}\\p{N} .,()/\u2019-]+$",
+            "title": "Landmark",
+            "type": "string"
+          },
+          "previous_id": {
+            "anyOf": [
+              {
+                "maxLength": 36,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Id"
+          }
+        },
+        "required": [
+          "landmark",
+          "previous_id"
+        ],
+        "title": "PickupInput",
+        "type": "object"
+      },
+      "PickupResponse": {
+        "properties": {
+          "acknowledged": {
+            "title": "Acknowledged",
+            "type": "boolean"
+          },
+          "confirmed_parties": {
+            "title": "Confirmed Parties",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "landmark": {
+            "title": "Landmark",
+            "type": "string"
+          },
+          "total_parties": {
+            "title": "Total Parties",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "landmark",
+          "acknowledged",
+          "confirmed_parties",
+          "total_parties"
+        ],
+        "title": "PickupResponse",
+        "type": "object"
+      },
+      "PoolPeer": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "boolean"
+          },
+          "bags": {
+            "title": "Bags",
+            "type": "integer"
+          },
+          "seats": {
+            "title": "Seats",
+            "type": "integer"
+          },
+          "signal": {
+            "anyOf": [
+              {
+                "enum": [
+                  "walking",
+                  "here",
+                  "delayed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signal"
+          }
+        },
+        "required": [
+          "seats",
+          "bags",
+          "accepted"
+        ],
+        "title": "PoolPeer",
+        "type": "object"
+      },
+      "PoolReportView": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "parties": {
+            "title": "Parties",
+            "type": "integer"
+          },
+          "reason": {
+            "enum": [
+              "unsafe",
+              "spam",
+              "no_show"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "reported_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reported Ids",
+            "type": "array"
+          },
+          "reporter_id": {
+            "title": "Reporter Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "reviewed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "created_at",
+          "parties",
+          "status",
+          "reporter_id",
+          "reported_ids"
+        ],
+        "title": "PoolReportView",
+        "type": "object"
+      },
+      "PoolState": {
+        "properties": {
+          "accepted": {
+            "default": false,
+            "title": "Accepted",
+            "type": "boolean"
+          },
+          "accepted_parties": {
+            "default": 0,
+            "title": "Accepted Parties",
+            "type": "integer"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires"
+          },
+          "meeting_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meeting Code"
+          },
+          "other_bags": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Bags"
+          },
+          "other_seats": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Seats"
+          },
+          "other_signal": {
+            "anyOf": [
+              {
+                "enum": [
+                  "walking",
+                  "here",
+                  "delayed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Signal"
+          },
+          "parties": {
+            "default": 0,
+            "title": "Parties",
+            "type": "integer"
+          },
+          "peers": {
+            "items": {
+              "$ref": "#/components/schemas/PoolPeer"
+            },
+            "title": "Peers",
+            "type": "array"
+          },
+          "proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Id"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Search"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "server_time": {
+            "default": 0,
+            "title": "Server Time",
+            "type": "integer"
+          },
+          "signal": {
+            "anyOf": [
+              {
+                "enum": [
+                  "walking",
+                  "here",
+                  "delayed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signal"
+          },
+          "status": {
+            "default": "idle",
+            "enum": [
+              "idle",
+              "waiting",
+              "proposed",
+              "connected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket"
+          },
+          "total_bags": {
+            "default": 0,
+            "title": "Total Bags",
+            "type": "integer"
+          },
+          "total_seats": {
+            "default": 0,
+            "title": "Total Seats",
+            "type": "integer"
+          }
+        },
+        "title": "PoolState",
+        "type": "object"
+      },
       "ProfileResponse": {
         "properties": {
           "display_name": {
@@ -1094,6 +1618,21 @@
           "display_name"
         ],
         "title": "ProfileUpdate",
+        "type": "object"
+      },
+      "ReportReview": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "reviewed",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ReportReview",
         "type": "object"
       },
       "RequestResponse": {
@@ -1318,6 +1857,75 @@
         "title": "RideRequestInput",
         "type": "object"
       },
+      "RoadPreview": {
+        "properties": {
+          "distance_metres": {
+            "exclusiveMinimum": 0.0,
+            "title": "Distance Metres",
+            "type": "number"
+          },
+          "duration_seconds": {
+            "exclusiveMinimum": 0.0,
+            "title": "Duration Seconds",
+            "type": "number"
+          },
+          "path": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "maxItems": 15000,
+            "minItems": 2,
+            "title": "Path",
+            "type": "array"
+          }
+        },
+        "required": [
+          "distance_metres",
+          "duration_seconds",
+          "path"
+        ],
+        "title": "RoadPreview",
+        "type": "object"
+      },
+      "RoadQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "enum": [
+              "Thiruvananthapuram Central",
+              "Aluva Metro",
+              "Edappally Metro",
+              "Vyttila Hub",
+              "Thrissur Railway Station",
+              "Angamaly Railway Station",
+              "Ernakulam Junction",
+              "Ernakulam Town",
+              "Kalamassery Metro",
+              "Fort Kochi Water Metro",
+              "Kakkanad Water Metro"
+            ],
+            "title": "Destination",
+            "type": "string"
+          },
+          "terminal": {
+            "enum": [
+              "COK T1",
+              "COK T3"
+            ],
+            "title": "Terminal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "terminal",
+          "destination"
+        ],
+        "title": "RoadQuery",
+        "type": "object"
+      },
       "RoleInput": {
         "additionalProperties": false,
         "properties": {
@@ -1334,6 +1942,73 @@
           "role"
         ],
         "title": "RoleInput",
+        "type": "object"
+      },
+      "Search": {
+        "additionalProperties": false,
+        "properties": {
+          "bags": {
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Bags",
+            "type": "integer"
+          },
+          "destination": {
+            "enum": [
+              "Thiruvananthapuram Central",
+              "Aluva Metro",
+              "Edappally Metro",
+              "Vyttila Hub",
+              "Thrissur Railway Station",
+              "Angamaly Railway Station",
+              "Ernakulam Junction",
+              "Ernakulam Town",
+              "Kalamassery Metro",
+              "Fort Kochi Water Metro",
+              "Kakkanad Water Metro"
+            ],
+            "title": "Destination",
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "seats": {
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Seats",
+            "type": "integer"
+          },
+          "terminal": {
+            "enum": [
+              "COK T1",
+              "COK T3"
+            ],
+            "title": "Terminal",
+            "type": "string"
+          },
+          "women_only": {
+            "default": false,
+            "title": "Women Only",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "terminal",
+          "destination",
+          "seats",
+          "bags"
+        ],
+        "title": "Search",
         "type": "object"
       },
       "TicketResponse": {
@@ -1648,6 +2323,149 @@
         ]
       }
     },
+    "/admin/pool-reports": {
+      "get": {
+        "operationId": "reports_admin_pool_reports_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "open",
+                    "reviewed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PoolReportView"
+                  },
+                  "title": "Response Reports Admin Pool Reports Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reports",
+        "tags": [
+          "shared taxi reports"
+        ]
+      }
+    },
+    "/admin/pool-reports/{report_id}": {
+      "patch": {
+        "operationId": "review_report_admin_pool_reports__report_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "title": "Report Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolReportView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Review Report",
+        "tags": [
+          "shared taxi reports"
+        ]
+      }
+    },
     "/admin/ride-groups/{group_id}/offers": {
       "post": {
         "operationId": "send_offer_admin_ride_groups__group_id__offers_post",
@@ -1789,6 +2607,98 @@
         "summary": "Verify Vehicle",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/airport/flight": {
+      "post": {
+        "operationId": "arrival_airport_flight_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlightQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlightPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Arrival",
+        "tags": [
+          "airport"
+        ]
+      }
+    },
+    "/airport/route": {
+      "post": {
+        "operationId": "preview_airport_route_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoadQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview",
+        "tags": [
+          "airport"
         ]
       }
     },
@@ -2340,6 +3250,120 @@
         ]
       }
     },
+    "/pools": {
+      "get": {
+        "operationId": "current_pools_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Current",
+        "tags": [
+          "shared taxi"
+        ]
+      },
+      "patch": {
+        "operationId": "decide_pools_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Decide",
+        "tags": [
+          "shared taxi"
+        ]
+      },
+      "post": {
+        "operationId": "join_pools_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Join",
+        "tags": [
+          "shared taxi"
+        ]
+      }
+    },
     "/ready": {
       "get": {
         "operationId": "ready_ready_get",
@@ -2594,6 +3618,120 @@
           }
         ],
         "summary": "Manifest",
+        "tags": [
+          "rides"
+        ]
+      }
+    },
+    "/ride-groups/{group_id}/pickup": {
+      "put": {
+        "operationId": "set_pickup_ride_groups__group_id__pickup_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PickupInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Pickup",
+        "tags": [
+          "rides"
+        ]
+      }
+    },
+    "/ride-groups/{group_id}/pickup/acknowledgement": {
+      "put": {
+        "operationId": "acknowledge_pickup_ride_groups__group_id__pickup_acknowledgement_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcknowledgeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Acknowledge Pickup",
         "tags": [
           "rides"
         ]
