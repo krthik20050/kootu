@@ -17,11 +17,15 @@ services:
       - key: APP_ENV
         value: production
       - key: FRONTEND_URL
-        value: https://kootu-five.vercel.app
+        sync: false
       - key: DATABASE_URL
         sync: false
       - key: CLERK_ISSUER
-        value: https://dear-lionfish-4707.clerk.accounts.dev
+        sync: false
+      - key: GEOAPIFY_API_KEY
+        sync: false
+      - key: ROUTING_PROVIDER
+        value: geoapify
       - key: BOOTSTRAP_ADMIN_SUBJECT
         sync: false
       - key: GOOGLE_MAPS_API_KEY
